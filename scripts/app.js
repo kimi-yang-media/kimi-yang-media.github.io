@@ -23,8 +23,9 @@
     kwuEthnoExpanded: 0,
     uowActIdx: 0,
     photoViewMode: "reel", // "reel" | "grid"
-    threeGeoIdx: 0,
-    threeShader: "clay",
+    threeCamIdx: 0,
+    threeShader: "pbr", // "pbr" | "clay" | "wire"
+    polyCompareMode: "wire", // "wire" | "clay"
     activePortrait: 0,
     lightbox: {
       open: false,
@@ -1302,49 +1303,56 @@
   }
 
   // =========================================================================
-  // ROUTE 5: THREE.JS WEBGL STUDIO (#/work/spatial-3d)
+  // ROUTE 5: CHILDHOOD IN POLYGONS — REAL 3D DIORAMA & PIPELINE (#/work/spatial-3d)
   // =========================================================================
   function renderSpatial3DRoute(proj) {
+    const plan = proj.planning;
+    const mod = proj.modeling;
+    const pipe = proj.pipeline;
+    const rend = proj.renders;
+
     return `
       <article class="case-page">
+        <!-- Calm Editorial Header -->
         <header class="case-editorial-header" data-stagger-in>
           <div>
-            <p class="case-eyebrow tabular">${proj.index} · ${t(proj.statusBadge)} · ${proj.year}</p>
+            <p class="case-eyebrow tabular">${proj.index} · ${proj.year}</p>
             <div class="line-mask">
               <h1 class="case-display-title">${t(proj.title)}</h1>
             </div>
           </div>
+
+          <div class="apple-film-tabs" role="tablist">
+            ${["pbr", "clay", "wire"]
+              .map(
+                (sh) => `
+                <button
+                  type="button"
+                  class="apple-film-tab ${state.threeShader === sh ? "is-active" : ""}"
+                  data-three-shader="${sh}"
+                >
+                  ${t(DATA.ui.shaderModes[sh])}
+                </button>
+              `
+              )
+              .join("")}
+          </div>
         </header>
 
+        <!-- Real-Time Interactive Three.js Farmstead Diorama -->
         <section class="webgl-studio-wrap" data-stagger-in>
           <div class="webgl-stage-box" data-lenis-prevent>
             <div class="webgl-hud-top">
               <div class="apple-film-tabs">
-                ${proj.geometries
+                ${proj.modelConfig.cameras
                   .map(
-                    (g, i) => `
+                    (cam, i) => `
                     <button
                       type="button"
-                      class="apple-film-tab ${i === state.threeGeoIdx ? "is-active" : ""}"
-                      data-three-geo="${i}"
+                      class="apple-film-tab ${i === state.threeCamIdx ? "is-active" : ""}"
+                      data-three-cam="${i}"
                     >
-                      ${t(g.label)}
-                    </button>
-                  `
-                  )
-                  .join("")}
-              </div>
-
-              <div class="apple-film-tabs">
-                ${["clay", "wire", "chrome"]
-                  .map(
-                    (sh) => `
-                    <button
-                      type="button"
-                      class="apple-film-tab ${state.threeShader === sh ? "is-active" : ""}"
-                      data-three-shader="${sh}"
-                    >
-                      ${t(DATA.ui.shaderModes[sh])}
+                      ${t(cam.label)}
                     </button>
                   `
                   )
@@ -1352,25 +1360,181 @@
               </div>
             </div>
 
+            <div class="webgl-loader tabular" id="webgl-loader">0%</div>
             <canvas id="three-studio-canvas" class="webgl-canvas" data-cursor="3D" data-lenis-prevent></canvas>
           </div>
         </section>
 
+        <!-- Breathable Editorial Intro -->
         <section class="case-editorial-intro" data-scroll-up>
           <div class="editorial-meta-list">
             <div class="editorial-meta-item">
               <span class="editorial-meta-label">${t(DATA.ui.formatLabel)}</span>
-              <p class="editorial-meta-val tabular">${t(proj.specs)}</p>
+              <p class="editorial-meta-val">${t(proj.specs)}</p>
             </div>
             <div class="editorial-meta-item">
-              <span class="editorial-meta-label">${t(DATA.ui.roleLabel)}</span>
-              <p class="editorial-meta-val">${t(proj.role)}</p>
+              <span class="editorial-meta-label">CONCEPT</span>
+              <p class="editorial-meta-val">${t(proj.subtitle)}</p>
+            </div>
+            <div class="editorial-meta-item">
+              <span class="editorial-meta-label">SOURCE</span>
+              <a
+                href="${proj.driveUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="subtle-link"
+                style="font-size: 0.9rem; color: var(--ink-light); border-bottom: 1px solid var(--hairline-strong); padding-bottom: 2px;"
+              >
+                ${t(proj.driveLabel)}
+              </a>
             </div>
           </div>
           <p class="editorial-synopsis-col">${t(proj.synopsis)}</p>
         </section>
 
-        <!-- Profile Portal Banner: B&W in Dark mode, Color in Light mode, Eye-Level Alignment -->
+        <!-- Chapter 01: Spatial Planning -->
+        <section class="creative-block" data-scroll-up>
+          <div class="block-divider"></div>
+          <div class="block-head">
+            <div>
+              <p class="block-kicker tabular">01 · ${t(plan.kicker)}</p>
+              <h2 class="block-title">${t(plan.title)}</h2>
+            </div>
+          </div>
+
+          <div class="planning-split">
+            <p class="compare-lead" style="margin-bottom: 0;">${t(plan.body)}</p>
+            <div class="planning-cards">
+              ${plan.images
+                .map(
+                  (im, idx) => `
+                  <figure
+                    class="planning-card"
+                    data-lb-group="poly-planning"
+                    data-lb-idx="${idx}"
+                    data-cursor="0${idx + 1}"
+                  >
+                    <div class="planning-img-box">
+                      <img src="${im.src}" alt="${t(im.label)}" class="lens-img" loading="lazy" />
+                    </div>
+                    <figcaption class="planning-caption">${t(im.label)}</figcaption>
+                  </figure>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 02: Clean Side-by-Side Wireframe & Clay Diptych -->
+        <section class="creative-block" data-scroll-up>
+          <div class="block-divider"></div>
+          <div class="block-head">
+            <div>
+              <p class="block-kicker tabular">02 · ${t(mod.kicker)}</p>
+              <h2 class="block-title">${t(mod.title)}</h2>
+            </div>
+          </div>
+
+          <div class="compare-stage-wrap">
+            <p class="compare-lead">${t(mod.body)}</p>
+
+            <div class="topology-diptych">
+              <figure
+                class="topology-card"
+                data-lb-group="poly-topology"
+                data-lb-idx="0"
+                data-cursor="01"
+              >
+                <div class="topology-img-frame">
+                  <img src="${mod.wireImg}" alt="${t(mod.leftTag)}" loading="lazy" />
+                </div>
+                <figcaption class="planning-caption">${t(mod.leftTag)}</figcaption>
+              </figure>
+
+              <figure
+                class="topology-card"
+                data-lb-group="poly-topology"
+                data-lb-idx="1"
+                data-cursor="02"
+              >
+                <div class="topology-img-frame">
+                  <img src="${mod.clayImg}" alt="${t(mod.rightTag)}" loading="lazy" />
+                </div>
+                <figcaption class="planning-caption">${t(mod.rightTag)}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 03: Arnold Lighting & Unified 4K UV Workflow -->
+        <section class="creative-block" data-scroll-up>
+          <div class="block-divider"></div>
+          <div class="block-head">
+            <div>
+              <p class="block-kicker tabular">03 · ${t(pipe.kicker)}</p>
+              <h2 class="block-title">${t(pipe.title)}</h2>
+            </div>
+          </div>
+
+          <div class="field-editorial-split">
+            <div class="field-col">
+              <h4>${t(pipe.lightingLabel)}</h4>
+              <p>${t(pipe.lightingBody)}</p>
+            </div>
+            <div class="field-col">
+              <h4>${t(pipe.uvLabel)}</h4>
+              <p>${t(pipe.uvBody)}</p>
+            </div>
+          </div>
+
+          <div class="horizontal-reel-track" data-drag-scroll data-wheel-horizontal data-lenis-prevent>
+            ${pipe.reel
+              .map(
+                (item, idx) => `
+                <figure
+                  class="reel-card"
+                  data-lb-group="poly-pipeline"
+                  data-lb-idx="${idx}"
+                  data-cursor="${item.code}"
+                >
+                  <img src="${item.src}" alt="${item.code}" class="lens-img" loading="lazy" />
+                </figure>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- Chapter 04: 6 Final Diorama Renders -->
+        <section class="creative-block" data-scroll-up>
+          <div class="block-divider"></div>
+          <div class="block-head">
+            <div>
+              <p class="block-kicker tabular">04 · ${t(rend.kicker)}</p>
+              <h2 class="block-title">${t(rend.title)}</h2>
+            </div>
+          </div>
+
+          <div class="photo-contact-grid" style="padding-top: 0;">
+            ${rend.items
+              .map(
+                (src, idx) => `
+                <figure
+                  class="photo-grid-item"
+                  data-lb-group="poly-renders"
+                  data-lb-idx="${idx}"
+                  data-cursor="0${idx + 1}"
+                >
+                  <img src="${src}" alt="" class="lens-img" loading="lazy" />
+                </figure>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- Profile Portal Banner -->
         <div class="next-portal-wrap" data-scroll-up>
           <a href="#/about" class="next-portal-banner is-profile-banner" data-cursor="${t(DATA.ui.dock.about)}">
             <img src="${DATA.profile.portraits[0].src}" alt="${t(DATA.meta.name)}" />
@@ -1388,20 +1552,22 @@
     `;
   }
 
-  function bindSpatial3DInteractions() {
+  function bindSpatial3DInteractions(proj) {
+    bindHorizontalDragTracks();
+
     const canvas = document.getElementById("three-studio-canvas");
     if (canvas && window.THREE) {
-      webglController = createThreeStudio(canvas);
+      webglController = createThreeStudio(canvas, proj);
     }
 
-    document.querySelectorAll("[data-three-geo]").forEach((btn) => {
+    document.querySelectorAll("[data-three-cam]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.threeGeo);
-        state.threeGeoIdx = idx;
-        document.querySelectorAll("[data-three-geo]").forEach((b, i) => {
+        const idx = Number(btn.dataset.threeCam);
+        state.threeCamIdx = idx;
+        document.querySelectorAll("[data-three-cam]").forEach((b, i) => {
           b.classList.toggle("is-active", i === idx);
         });
-        webglController?.setGeometry(idx);
+        webglController?.setCameraPreset(idx);
       });
     });
 
@@ -1415,10 +1581,36 @@
         webglController?.setShader(sh);
       });
     });
+
+    // Interactive Wire/Clay vs Final Render Split Slider
+    const slider = document.getElementById("poly-compare-slider");
+    if (slider) {
+      let active = false;
+      const updateSplit = (clientX) => {
+        const rect = slider.getBoundingClientRect();
+        const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+        slider.style.setProperty("--split", `${pct.toFixed(2)}%`);
+      };
+      slider.addEventListener("pointerdown", (e) => {
+        active = true;
+        updateSplit(e.clientX);
+        slider.setPointerCapture?.(e.pointerId);
+      });
+      slider.addEventListener("pointermove", (e) => {
+        if (active) updateSplit(e.clientX);
+      });
+      slider.addEventListener("pointerup", () => {
+        active = false;
+      });
+    }
   }
 
-  function createThreeStudio(canvas) {
+  function createThreeStudio(canvas, proj) {
     const THREE = window.THREE;
+    const GLTFLoader = window.THREE_GLTFLoader;
+    const MeshoptDecoder = window.THREE_MeshoptDecoder;
+    const loaderEl = document.getElementById("webgl-loader");
+
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -1426,117 +1618,165 @@
       powerPreference: "high-performance"
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0.35, 5.2);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.08, 80);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x18181c, 0.85));
+    // Warm Natural SkyDome + Key Sunlight (matching Maya Arnold aiSkyDomeLight)
+    const hemi = new THREE.HemisphereLight(0xfffcf5, 0x3b3d42, 1.35);
+    scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight);
+    const sunLight = new THREE.DirectionalLight(0xfff6e8, 2.05);
+    sunLight.position.set(4.5, 6.5, 4.2);
+    scene.add(sunLight);
 
-    const rimLight = new THREE.DirectionalLight(0xdcdce6, 1.45);
-    rimLight.position.set(-5, 3, -4);
+    const rimLight = new THREE.DirectionalLight(0xdce6ff, 0.95);
+    rimLight.position.set(-4.5, 3.2, -3.8);
     scene.add(rimLight);
 
     let grid = new THREE.GridHelper(
-      10,
-      20,
-      state.lens === "color" ? 0xb4b4be : 0x36363e,
-      state.lens === "color" ? 0xd8d8df : 0x1a1a20
+      8,
+      18,
+      state.lens === "color" ? 0xb8b8c2 : 0x32323a,
+      state.lens === "color" ? 0xdadadf : 0x18181e
     );
-    grid.position.y = -1.65;
+    grid.position.y = -0.48;
     scene.add(grid);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    function makeMaterials(mode) {
+    let loadedMeshes = [];
+    let wireOverlays = [];
+    let pbrMat = null;
+    let diffuseTex = null;
+    let roughTex = null;
+
+    // Load Baked PBR Maps
+    const texLoader = new THREE.TextureLoader();
+    diffuseTex = texLoader.load(proj.modelConfig.diffuseMap, () => {
+      if (state.threeShader === "pbr") applyShaderMode();
+    });
+    diffuseTex.colorSpace = THREE.SRGBColorSpace;
+    diffuseTex.wrapS = THREE.RepeatWrapping;
+    diffuseTex.wrapT = THREE.RepeatWrapping;
+    diffuseTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    roughTex = texLoader.load(proj.modelConfig.roughnessMap);
+    roughTex.wrapS = THREE.RepeatWrapping;
+    roughTex.wrapT = THREE.RepeatWrapping;
+
+    pbrMat = new THREE.MeshStandardMaterial({
+      map: diffuseTex,
+      roughnessMap: roughTex,
+      roughness: 0.88,
+      metalness: 0.04
+    });
+
+    function applyShaderMode() {
       const isLight = state.lens === "color";
-      if (mode === "chrome") {
-        return {
-          solid: new THREE.MeshStandardMaterial({
-            color: isLight ? 0x1e1e24 : 0xd8d8de,
-            metalness: 0.86,
-            roughness: isLight ? 0.22 : 0.18
-          }),
-          wire: null
-        };
-      }
-      if (mode === "wire") {
-        return {
-          solid: new THREE.MeshStandardMaterial({
-            color: isLight ? 0xf7f7f5 : 0x111114,
-            metalness: 0.06,
-            roughness: 0.9,
-            polygonOffset: true,
-            polygonOffsetFactor: 1,
-            polygonOffsetUnits: 1
-          }),
-          wire: new THREE.MeshBasicMaterial({
-            color: isLight ? 0x111114 : 0xf5f5f7,
-            wireframe: true,
-            transparent: true,
-            opacity: isLight ? 0.62 : 0.72
-          })
-        };
-      }
-      return {
-        solid: new THREE.MeshStandardMaterial({
-          color: isLight ? 0xb4b4bc : 0xe6e6ea,
-          metalness: 0.08,
-          roughness: isLight ? 0.52 : 0.58
-        }),
-        wire: null
-      };
-    }
+      wireOverlays.forEach((w) => {
+        w.parent?.remove(w);
+        w.material?.dispose?.();
+      });
+      wireOverlays = [];
 
-    function clearGroup() {
-      while (rootGroup.children.length > 0) {
-        const child = rootGroup.children[0];
-        child.geometry?.dispose?.();
-        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-        else child.material?.dispose?.();
-        rootGroup.remove(child);
-      }
-    }
-
-    function rebuildScene() {
-      clearGroup();
-      const mats = makeMaterials(state.threeShader);
-
-      if (state.threeGeoIdx === 0) {
-        const specs = [
-          { w: 2.3, h: 0.36, d: 1.5, x: -0.15, y: -1.0, z: 0, ry: 0.12 },
-          { w: 2.0, h: 0.38, d: 1.35, x: 0.22, y: -0.52, z: 0.08, ry: -0.08 },
-          { w: 2.45, h: 0.4, d: 1.2, x: -0.25, y: -0.02, z: -0.06, ry: 0.18 },
-          { w: 1.85, h: 0.42, d: 1.15, x: 0.32, y: 0.48, z: 0.1, ry: -0.15 },
-          { w: 1.4, h: 0.46, d: 0.95, x: 0.05, y: 1.0, z: -0.05, ry: 0.24 }
-        ];
-        specs.forEach((s) => {
-          const geo = new THREE.BoxGeometry(s.w, s.h, s.d, 4, 1, 3);
-          const mesh = new THREE.Mesh(geo, mats.solid);
-          mesh.position.set(s.x, s.y, s.z);
-          mesh.rotation.y = s.ry;
-          rootGroup.add(mesh);
-          if (mats.wire) {
-            const wMesh = new THREE.Mesh(geo, mats.wire);
-            wMesh.position.copy(mesh.position);
-            wMesh.rotation.copy(mesh.rotation);
-            rootGroup.add(wMesh);
-          }
+      if (state.threeShader === "pbr") {
+        loadedMeshes.forEach((m) => {
+          m.material = pbrMat;
         });
-      } else if (state.threeGeoIdx === 1) {
-        const geo = new THREE.TorusKnotGeometry(1.02, 0.32, 160, 26);
-        rootGroup.add(new THREE.Mesh(geo, mats.solid));
-        if (mats.wire) rootGroup.add(new THREE.Mesh(geo, mats.wire));
+      } else if (state.threeShader === "clay") {
+        const clayMat = new THREE.MeshStandardMaterial({
+          color: isLight ? 0xc4c4cc : 0xe2e2e6,
+          roughness: 0.62,
+          metalness: 0.05
+        });
+        loadedMeshes.forEach((m) => {
+          m.material = clayMat;
+        });
       } else {
-        const geo = new THREE.IcosahedronGeometry(1.38, 2);
-        rootGroup.add(new THREE.Mesh(geo, mats.solid));
-        if (mats.wire) rootGroup.add(new THREE.Mesh(geo, mats.wire));
+        const baseMat = new THREE.MeshStandardMaterial({
+          color: isLight ? 0xf5f5f3 : 0x101014,
+          roughness: 0.9,
+          metalness: 0.04,
+          polygonOffset: true,
+          polygonOffsetFactor: 1,
+          polygonOffsetUnits: 1
+        });
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: isLight ? 0x141418 : 0xf2f2f5,
+          wireframe: true,
+          transparent: true,
+          opacity: isLight ? 0.34 : 0.38
+        });
+        loadedMeshes.forEach((m) => {
+          m.material = baseMat;
+          const wMesh = new THREE.Mesh(m.geometry, wireMat);
+          wMesh.position.copy(m.position);
+          wMesh.quaternion.copy(m.quaternion);
+          wMesh.scale.copy(m.scale);
+          m.parent?.add(wMesh);
+          wireOverlays.push(wMesh);
+        });
       }
+    }
+
+    // Load Meshopt-compressed GLB Farmstead Diorama
+    let disposed = false;
+    if (GLTFLoader) {
+      const gltfLoader = new GLTFLoader();
+      if (MeshoptDecoder) {
+        gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+      }
+      gltfLoader.load(
+        proj.modelConfig.glb,
+        (gltf) => {
+          if (disposed) return;
+          gltf.scene.traverse((child) => {
+            if (child.isMesh) {
+              loadedMeshes.push(child);
+            }
+          });
+          rootGroup.add(gltf.scene);
+
+          // Normalize upright scale and place base cleanly on studio grid (y = 0)
+          gltf.scene.updateMatrixWorld(true);
+          const rawBox = new THREE.Box3().setFromObject(gltf.scene);
+          const rawSize = rawBox.getSize(new THREE.Vector3());
+          const maxSpan = Math.max(rawSize.x, rawSize.y, rawSize.z) || 1;
+          gltf.scene.scale.multiplyScalar(3.55 / maxSpan);
+          gltf.scene.updateMatrixWorld(true);
+
+          const box = new THREE.Box3().setFromObject(gltf.scene);
+          const center = box.getCenter(new THREE.Vector3());
+          gltf.scene.position.set(-center.x, -box.min.y, -center.z);
+          grid.position.y = -0.01;
+
+          applyShaderMode();
+          if (loaderEl) {
+            loaderEl.textContent = "100%";
+            loaderEl.classList.add("is-loaded");
+          }
+          if (window.gsap) {
+            gsap.fromTo(
+              rootGroup.scale,
+              { x: 0.92, y: 0.92, z: 0.92 },
+              { x: 1, y: 1, z: 1, duration: 0.75, ease: "power3.out" }
+            );
+          }
+        },
+        (xhr) => {
+          if (loaderEl && xhr.total > 0) {
+            const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+            loaderEl.textContent = `${pct}%`;
+          }
+        },
+        () => {
+          if (loaderEl) loaderEl.classList.add("is-loaded");
+        }
+      );
     }
 
     function resize() {
@@ -1549,24 +1789,40 @@
       camera.updateProjectionMatrix();
     }
 
+    // Spherical Orbit + Preset Camera Targets (calibrated for 3.55u upright diorama on y=0)
+    const presets = [
+      { yaw: 0.72, pitch: 0.52, radius: 4.78, tx: 0, ty: 0.02, tz: 0 },
+      { yaw: 0.35, pitch: 0.36, radius: 2.35, tx: 0.1, ty: 0.24, tz: 0.1 },
+      { yaw: 0.01, pitch: 1.38, radius: 4.65, tx: 0, ty: 0.05, tz: 0 }
+    ];
+    const initP = presets[state.threeCamIdx] || presets[0];
+
+    let targetYaw = initP.yaw;
+    let curYaw = initP.yaw;
+    let targetPitch = initP.pitch;
+    let curPitch = initP.pitch;
+    let targetRadius = initP.radius;
+    let curRadius = initP.radius;
+    let lookTarget = new THREE.Vector3(initP.tx, initP.ty, initP.tz);
+    let curLook = lookTarget.clone();
+
     let isDragging = false;
+    let userInteracted = false;
     let prevX = 0;
     let prevY = 0;
-    let targetRotY = 0.55;
-    let targetRotX = 0.18;
-    let targetZoom = 5.2;
     let rafId = null;
 
     const onDown = (e) => {
       isDragging = true;
+      userInteracted = true;
       prevX = e.clientX;
       prevY = e.clientY;
       canvas.setPointerCapture?.(e.pointerId);
     };
     const onMove = (e) => {
       if (!isDragging) return;
-      targetRotY += (e.clientX - prevX) * 0.008;
-      targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX + (e.clientY - prevY) * 0.008));
+      targetYaw -= (e.clientX - prevX) * 0.0075;
+      targetPitch = Math.max(0.14, Math.min(1.42, targetPitch + (e.clientY - prevY) * 0.0065));
       prevX = e.clientX;
       prevY = e.clientY;
     };
@@ -1576,19 +1832,20 @@
     const onWheel = (e) => {
       e.preventDefault();
       e.stopPropagation();
-      targetZoom = Math.max(3.1, Math.min(7.8, targetZoom + e.deltaY * 0.003));
+      userInteracted = true;
+      targetRadius = Math.max(1.75, Math.min(7.2, targetRadius + e.deltaY * 0.0028));
     };
 
-    // Two-finger pinch-to-zoom for mobile touchscreens
     let pinchStartDist = 0;
-    let pinchStartZoom = 5.2;
+    let pinchStartRadius = 4.55;
     const onTouchStart = (e) => {
       if (e.touches.length === 2) {
         isDragging = false;
+        userInteracted = true;
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         pinchStartDist = Math.hypot(dx, dy);
-        pinchStartZoom = targetZoom;
+        pinchStartRadius = targetRadius;
       }
     };
     const onTouchMove = (e) => {
@@ -1598,7 +1855,7 @@
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
         const scale = pinchStartDist / Math.max(10, dist);
-        targetZoom = Math.max(3.1, Math.min(7.8, pinchStartZoom * scale));
+        targetRadius = Math.max(1.75, Math.min(7.2, pinchStartRadius * scale));
       }
     };
     const onTouchEnd = () => {
@@ -1614,36 +1871,58 @@
     canvas.addEventListener("touchend", onTouchEnd);
     window.addEventListener("resize", resize);
 
-    rebuildScene();
     resize();
 
     function animate() {
-      if (!isDragging) targetRotY += 0.0032;
-      rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.1;
-      rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.1;
-      camera.position.z += (targetZoom - camera.position.z) * 0.1;
+      if (!isDragging && !userInteracted) {
+        targetYaw += 0.0018;
+      }
+      curYaw += (targetYaw - curYaw) * 0.09;
+      curPitch += (targetPitch - curPitch) * 0.09;
+      curRadius += (targetRadius - curRadius) * 0.09;
+      curLook.lerp(lookTarget, 0.09);
+
+      const cosP = Math.cos(curPitch);
+      camera.position.set(
+        curLook.x + curRadius * cosP * Math.sin(curYaw),
+        curLook.y + curRadius * Math.sin(curPitch),
+        curLook.z + curRadius * cosP * Math.cos(curYaw)
+      );
+      camera.lookAt(curLook);
+
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
     }
     animate();
 
     return {
-      setGeometry: rebuildScene,
-      setShader: rebuildScene,
+      setCameraPreset(idx) {
+        const p = presets[idx] || presets[0];
+        userInteracted = true;
+        targetYaw = p.yaw;
+        targetPitch = p.pitch;
+        targetRadius = p.radius;
+        lookTarget.set(p.tx, p.ty, p.tz);
+      },
+      setShader() {
+        applyShaderMode();
+      },
       syncTheme() {
+        const prevY = grid.position.y;
         scene.remove(grid);
         grid.geometry?.dispose?.();
         grid = new THREE.GridHelper(
-          10,
-          20,
-          state.lens === "color" ? 0xb4b4be : 0x36363e,
-          state.lens === "color" ? 0xd8d8df : 0x1a1a20
+          8,
+          18,
+          state.lens === "color" ? 0xb8b8c2 : 0x32323a,
+          state.lens === "color" ? 0xdadadf : 0x18181e
         );
-        grid.position.y = -1.65;
+        grid.position.y = prevY;
         scene.add(grid);
-        rebuildScene();
+        if (state.threeShader !== "pbr") applyShaderMode();
       },
       destroy() {
+        disposed = true;
         if (rafId) cancelAnimationFrame(rafId);
         canvas.removeEventListener("pointerdown", onDown);
         window.removeEventListener("pointermove", onMove);
@@ -1653,7 +1932,10 @@
         canvas.removeEventListener("touchmove", onTouchMove);
         canvas.removeEventListener("touchend", onTouchEnd);
         window.removeEventListener("resize", resize);
-        clearGroup();
+        loadedMeshes.forEach((m) => m.geometry?.dispose?.());
+        diffuseTex?.dispose?.();
+        roughTex?.dispose?.();
+        pbrMat?.dispose?.();
         renderer.dispose();
       }
     };
@@ -2005,6 +2287,23 @@
       const aIdx = Number(group.replace("uow-act-", ""));
       const act = uow.pacing.acts[aIdx];
       items = act.images.map((im) => ({ src: im.src, label: t(act.tab) }));
+    } else if (group === "poly-planning") {
+      const poly = DATA.projects.find((p) => p.id === "spatial-3d");
+      if (poly) items = poly.planning.images.map((im) => ({ src: im.src, label: t(im.label) }));
+    } else if (group === "poly-topology") {
+      const poly = DATA.projects.find((p) => p.id === "spatial-3d");
+      if (poly) {
+        items = [
+          { src: poly.modeling.wireImg, label: t(poly.modeling.leftTag) },
+          { src: poly.modeling.clayImg, label: t(poly.modeling.rightTag) }
+        ];
+      }
+    } else if (group === "poly-pipeline") {
+      const poly = DATA.projects.find((p) => p.id === "spatial-3d");
+      if (poly) items = poly.pipeline.reel.map((r) => ({ src: r.src, label: r.code }));
+    } else if (group === "poly-renders") {
+      const poly = DATA.projects.find((p) => p.id === "spatial-3d");
+      if (poly) items = poly.renders.items.map((src) => ({ src, label: "" }));
     }
 
     if (items.length) openLightbox(items, startIndex);
@@ -2224,6 +2523,19 @@
     );
 
     document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (tx < 0) return;
+        const under = document.elementFromPoint(tx, ty);
+        if (!under || !under.closest("[data-cursor]")) {
+          cursor.classList.remove("is-pill");
+          textEl.textContent = "";
+        }
+      },
+      { passive: true }
+    );
 
     function loop() {
       cx += (tx - cx) * 0.22;

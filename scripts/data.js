@@ -43,9 +43,9 @@ window.PORTFOLIO_DATA = {
       grid: { en: "Grid", tc: "網格" }
     },
     shaderModes: {
+      pbr: { en: "Textured", tc: "貼圖" },
       clay: { en: "Clay", tc: "白模" },
-      wire: { en: "Wire", tc: "線框" },
-      chrome: { en: "Metal", tc: "金屬" }
+      wire: { en: "Wire", tc: "線框" }
     },
     copied: { en: "Copied", tc: "已複製" },
     close: { en: "Close", tc: "關閉" }
@@ -389,48 +389,109 @@ window.PORTFOLIO_DATA = {
     },
 
     // -----------------------------------------------------------------------
-    // 04: 3D MODELING & DIGITAL FORM (#/work/spatial-3d)
+    // 04: CHILDHOOD IN POLYGONS (#/work/spatial-3d)
     // -----------------------------------------------------------------------
     {
       id: "spatial-3d",
       index: "04",
       type: "spatial-3d-case",
       shortNav: { en: "3D", tc: "建模" },
-      statusBadge: { en: "WIP", tc: "進行中" },
       title: {
-        en: "3D Digital Form",
-        tc: "3D 空間形態"
+        en: "Childhood in Polygons",
+        tc: "多邊形裡的童年"
       },
-      year: "2026",
-      heroImage: "assets/images/spatial-3d-cover.jpg",
-      category: { en: "3D Form", tc: "三維造型" },
+      subtitle: {
+        en: "Reimagining a 2D Mobile Game as a 3D Low-Poly Diorama",
+        tc: "將 2D 手機遊戲重塑為 3D 低多邊形微縮場景"
+      },
+      year: "2025",
+      heroImage: "assets/images/poly-render-05-barn.jpg",
+      category: { en: "3D Environment", tc: "3D 場景建模" },
       specs: {
-        en: "3D Modeling & Spatial Study | 2026",
-        tc: "三維造型與空間研究 | 2026"
+        en: "3D Environment Modeling | Autodesk Maya & Arnold",
+        tc: "3D 環境場景建模 | Autodesk Maya & Arnold"
+      },
+      referenceNote: {
+        en: "*Reference: Hay Day",
+        tc: "*靈感參考：Hay Day（卡通農場）"
+      },
+      driveUrl: "https://drive.google.com/file/d/1ESAv7I7Q6pAdpGdIp_EUtmEBvhXF5mLK/view?usp=sharing",
+      driveLabel: {
+        en: "3D Project Files (Google Drive) ↗",
+        tc: "查看 3D 專案原檔 (Google Drive) ↗"
       },
       synopsis: {
-        en: "Extending observational framing from physical optics into virtual three-dimensional space—exploring architectural geometry, clean mesh topology, and dramatic monochrome studio lighting.",
-        tc: "將實體鏡頭的空間觀察延伸至三維數位維度——探索幾何建築體塊、純淨網格拓撲結構，以及高對比度單色攝影棚光影塑造。"
+        en: "Developed for my 3D Modeling final project, this piece began with a simple question: how could I push the basic architectural and foliage techniques learned in class into a full scene? Spotting someone play my childhood favorite, Hay Day, gave me the answer—inspiring me to translate its charming 2.5D world into a tactile 3D diorama.",
+        tc: "此作品為我的 3D 建模期末專題，源於一個單純的提問：如何將課堂所學的基礎建築與植被技法推進為完整的空間場景？偶然看見有人遊玩我童年最喜愛的手機遊戲《Hay Day（卡通農場）》，為我帶來了靈感——將其迷人的 2.5D 世界轉化為具觸感溫度的 3D 微縮模型。"
       },
-      role: {
-        en: "3D Modeling, Topology & Lighting",
-        tc: "三維建模、拓撲與燈光"
+      modelConfig: {
+        glb: "assets/models/childhood-diorama.glb",
+        diffuseMap: "assets/images/poly-tex-diffuse.jpg",
+        roughnessMap: "assets/images/poly-tex-roughness.jpg",
+        cameras: [
+          { key: "iso", label: { en: "Overview", tc: "全景" }, pos: [3.1, 2.15, 3.25], target: [0, -0.05, 0] },
+          { key: "barn", label: { en: "Red Barn", tc: "紅穀倉" }, pos: [1.55, 1.05, 1.85], target: [0.15, 0.08, 0.1] },
+          { key: "top", label: { en: "Plan", tc: "俯視" }, pos: [0.01, 4.35, 0.65], target: [0, 0, 0] }
+        ]
       },
-      geometries: [
-        { key: "cantilever", label: { en: "Form", tc: "體塊" } },
-        { key: "torusknot", label: { en: "Knot", tc: "曲面" } },
-        { key: "icosa", label: { en: "Mesh", tc: "晶格" } }
-      ],
-      renderSlots: [
-        {
-          code: "01",
-          title: { en: "Topology Pass", tc: "拓撲白模（待置入）" }
+      planning: {
+        kicker: { en: "Planning", tc: "規劃" },
+        title: { en: "Spatial Planning", tc: "空間佈局規劃" },
+        body: {
+          en: "Before opening Maya, I sketched top and side views to map out the farm's layout, zoning, and building proportions. Planning the placement of the red barn, fences, windmill, and cropland on paper first helped me establish clear sightlines and avoid a cluttered 3D scene.",
+          tc: "在開啟 Maya 之前，我先手繪了頂視圖與側視圖，以規劃農場的整體佈局、功能分區與建築比例。預先在紙上確立紅穀倉、柵欄、風車與農田的位置，有助於建立清晰的視覺動線，避免三維場景顯得雜亂。"
         },
-        {
-          code: "02",
-          title: { en: "Studio Render", tc: "最終渲染（待置入）" }
-        }
-      ]
+        images: [
+          { src: "assets/images/poly-sketch-en.jpg", label: { en: "Top & Side Blueprint", tc: "頂視與側視手繪藍圖" } },
+          { src: "assets/images/poly-sketch-color.jpg", label: { en: "Color Zoning Study", tc: "色彩與分區設定稿" } },
+          { src: "assets/images/poly-ref-hayday.jpg", label: { en: "*Reference: Hay Day", tc: "*靈感參考：Hay Day" } }
+        ]
+      },
+      modeling: {
+        kicker: { en: "Topology", tc: "拓撲" },
+        title: { en: "Low-Poly Modeling & Form", tc: "低多邊形建模與結構" },
+        body: {
+          en: "Built in Autodesk Maya using clean low-poly geometry. Reviewing the scene in wireframe and clay passes allowed me to check silhouette readability, spatial spacing, and polygon density—ensuring a dense farm stays visually crisp without unnecessary complexity.",
+          tc: "於 Autodesk Maya 中以純淨的低多邊形幾何建構場景。透過線框（Wireframe）與白模（Clay）通道反覆檢視，讓我能精準把控剪影辨識度、空間疏密與面數分佈——確保豐富密集的農場依然保持俐落清晰的視覺層次。"
+        },
+        wireImg: "assets/images/poly-pass-wire.jpg",
+        clayImg: "assets/images/poly-pass-clay.jpg",
+        leftTag: { en: "Wireframe Pass", tc: "拓撲線框" },
+        rightTag: { en: "Clay Pass", tc: "白模光影" }
+      },
+      pipeline: {
+        kicker: { en: "Workflow", tc: "管線" },
+        title: { en: "Lighting & Unified UV", tc: "燈光渲染與統一 UV 貼圖" },
+        lightingLabel: { en: "03 · Lighting & Rendering Setup", tc: "03 · 燈光與渲染設置" },
+        lightingBody: {
+          en: "The scene inside Autodesk Maya, showing the layout before rendering. I used Arnold's aiSkyDomeLight to create soft, natural environment lighting, carefully adjusting its intensity and shadows in the attribute editor to make the low-poly models pop and give the whole farm a cohesive, warm diorama feel.",
+          tc: "在 Autodesk Maya 渲染前的場景佈局中，我運用 Arnold 的 aiSkyDomeLight 營造柔和自然的環境光，並在屬性編輯器中細緻調節光強與陰影柔和度，使低多邊形結構立體鮮明，賦予整座農場溫暖統一的微縮模型質感。"
+        },
+        uvLabel: { en: "04 · Unified UV Texturing", tc: "04 · 統一 UV 與貼圖烘焙" },
+        uvBody: {
+          en: "All architectural structures, props, and foliage were unwrapped onto a unified 4K UV atlas and baked into cohesive PBR diffuse and roughness maps—streamlining material management while preserving crisp surface detail across the entire scene.",
+          tc: "所有建築結構、道具與植被均展開整合至同一張 4K UV 圖集，並烘焙為統一的 PBR 漫反射與粗糙度貼圖——在精簡材質管理的同時，確保全場景表面細節清晰一致。"
+        },
+        reel: [
+          { src: "assets/images/poly-maya-layout.jpg", code: "MAYA SCENE" },
+          { src: "assets/images/poly-maya-dome.jpg", code: "SKYDOME LIGHT" },
+          { src: "assets/images/poly-maya-renderview.jpg", code: "ARNOLD VIEW" },
+          { src: "assets/images/poly-uv-layout.jpg", code: "UV ATLAS" },
+          { src: "assets/images/poly-tex-diffuse.jpg", code: "4K DIFFUSE" }
+        ]
+      },
+      renders: {
+        kicker: { en: "Gallery", tc: "成片" },
+        title: { en: "Diorama Perspectives", tc: "多視角成品渲染" },
+        items: [
+          "assets/images/poly-render-01-main.jpg",
+          "assets/images/poly-render-05-barn.jpg",
+          "assets/images/poly-render-06-closeup.jpg",
+          "assets/images/poly-render-03-angle.jpg",
+          "assets/images/poly-render-04-pond.jpg",
+          "assets/images/poly-render-02-wide.jpg"
+        ]
+      }
     }
   ]
 };
