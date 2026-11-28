@@ -625,6 +625,36 @@ html[data-lang="tc"] .hero-monument-title {
   letter-spacing: 0.03em;
 }
 
+.hero-side-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.hero-view-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: #0a0a0c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  transition: transform 260ms var(--ease-apple), opacity 220ms ease;
+}
+
+.hero-view-pill:hover {
+  transform: translateX(3px);
+}
+
+.hero-view-pill:active {
+  transform: scale(0.96);
+}
+
 .hero-reel-Selector {
   display: flex;
   align-items: center;
@@ -2202,8 +2232,22 @@ html[data-lens="color"] .next-portal-banner.is-profile-banner img {
     font-size: 0.86rem;
     letter-spacing: 0.02em;
   }
-  /* Mobile Hero slide selector: crisp single-row numbered pills (01 02 03 04) with zero orphan wrap */
+  /* Mobile Hero slide selector + View button on one crisp row */
+  .hero-side-controls {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-view-pill {
+    order: 2;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 0.74rem;
+  }
   .hero-reel-Selector {
+    order: 1;
     flex-wrap: nowrap;
     gap: 6px;
   }

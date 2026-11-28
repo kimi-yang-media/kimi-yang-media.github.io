@@ -62,12 +62,20 @@ window.PORTFOLIO_DATA = {
     },
     statement: [
       {
-        en: "Yang Tsz Kwan is a Hong Kong-based visual creator growing up amidst the shifting landscapes of Kwu Tung. Working across documentary film, aerial cinematography, street photography, and 3D spatial media, his practice treats the lens as a quiet bridge between vanishing heritage and contemporary life.",
-        tc: "楊子筠，成長於香港古洞變遷地景之中的視覺創作者。創作橫跨紀實短片、航拍影像、街頭紀實攝影與 3D 空間媒體，致力將鏡頭化作寧靜而堅實的橋樑，連結消逝中的本土記憶與當代日常。"
+        en: "Hello, and thank you for visiting my portfolio. I am a media arts student who grew up in Kwu Tung, Hong Kong—still learning, exploring, and striving to grow with every project I take on.",
+        tc: "你好，感謝你瀏覽我的作品集。我是一名在香港古洞長大的媒體藝術學生——仍在不斷學習與探索，並期許在每一個項目中持續成長。"
       },
       {
-        en: "From ethnographic fieldwork in ancient villages to cross-border student co-creation across Malaysia and Australia, every project prioritizes unscripted honesty, deliberate pacing, and research-grounded visual form.",
-        tc: "從深入古老村落的民族誌田野考察，到橫跨馬來西亞與澳洲的學員遠程共創拍攝，每部作品皆以不加雕飾的真誠對話、克制準確的敘事節奏與紮根社會脈絡的視覺語言為核心。"
+        en: "Over the past two years, I have tried to use my camera to stay close to real life and create something meaningful. I co-produced a documentary with close friends to preserve the vanishing streets of Kwu Tung, produced a promotional video for my college’s aviation program, and continuously explored editing, 3D modeling, and UX/UI design along the way.",
+        tc: "過去兩年間，我一直嘗試透過鏡頭貼近真實生活，創作具意義的作品。我曾與摯友聯合製作紀錄片，留存古洞逐漸消逝的街景；為就讀學院的航空課程製作宣傳短片；並在這段旅程中持續探索剪接、3D 建模與 UX/UI 設計。"
+      },
+      {
+        en: "Yet, the more I create, the more acutely I realize my own limitations. Often, my current skills and creative vision fall short of the impact I hope to make. That is precisely why I deeply yearn for the opportunity to study further—to learn systematically from dedicated professors and grow alongside inspiring peers. I know I still have a long way to go, but I am eager to work hard, stay humble, and keep improving, so that one day I can truly use my work to give back and contribute to Hong Kong and society.",
+        tc: "然而，創作越多，我越深切體會到自身的局限。現階段的技術與創作視野，往往尚未能達到我所期盼的影響力。正因如此，我格外渴望獲得進一步深造的機會——在悉心指導的教授帶領下系統學習，並與啟發人心的同儕並肩成長。我深知自己仍有很長的路要走，但我願意腳踏實地、保持謙遜並不斷精進，期望有朝一日能真正以作品回饋香港與社會。"
+      },
+      {
+        en: "Below are the projects I have poured my heart into over the past two years. Thank you for taking the time to view my work.",
+        tc: "以下是我過去兩年傾注心血完成的項目，再次感謝你抽空欣賞我的作品。"
       }
     ],
     portraits: [
@@ -109,10 +117,10 @@ window.PORTFOLIO_DATA = {
       },
       {
         num: "03",
-        title: { en: "Stills & 3D", tc: "攝影與三維" },
+        title: { en: "3D & UX/UI", tc: "三維與介面" },
         desc: {
-          en: "Documentary Photography · 3D Digital Form",
-          tc: "紀實攝影 · 3D 數位空間建模"
+          en: "Documentary Photography · 3D Modeling · UX/UI Design",
+          tc: "紀實攝影 · 3D 建模 · UX/UI 設計"
         }
       }
     ]

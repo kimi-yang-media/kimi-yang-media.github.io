@@ -401,21 +401,33 @@
             <p class="hero-role-subtitle" data-stagger-in>${t(DATA.meta.heroRoleLine)}</p>
           </div>
 
-          <div class="hero-reel-Selector" role="tablist" data-stagger-in>
-            ${slides
-              .map(
-                (p, i) => `
-                <button
-                  type="button"
-                  class="reel-dot-btn tabular ${i === activeIdx ? "is-active" : ""}"
-                  data-hero-pick="${i}"
-                >
-                  <span>${p.index}</span>
-                  <span>${t(p.shortNav)}</span>
-                </button>
-              `
-              )
-              .join("")}
+          <div class="hero-side-controls" data-stagger-in>
+            <a
+              href="#/work/${slides[activeIdx].id}"
+              class="hero-view-pill"
+              id="hero-view-work-btn"
+              data-cursor="${t(DATA.ui.openCase)}"
+            >
+              <span>${t(DATA.ui.openCase)}</span>
+              <span>→</span>
+            </a>
+
+            <div class="hero-reel-Selector" role="tablist">
+              ${slides
+                .map(
+                  (p, i) => `
+                  <button
+                    type="button"
+                    class="reel-dot-btn tabular ${i === activeIdx ? "is-active" : ""}"
+                    data-hero-pick="${i}"
+                  >
+                    <span>${p.index}</span>
+                    <span>${t(p.shortNav)}</span>
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
           </div>
         </div>
       </section>
@@ -470,10 +482,15 @@
     const slides = document.querySelectorAll("[data-hero-slide]");
     const btns = document.querySelectorAll("[data-hero-pick]");
 
+    const viewBtn = document.getElementById("hero-view-work-btn");
+
     function setSlide(idx) {
       state.heroSlide = idx;
       slides.forEach((el, i) => el.classList.toggle("is-active", i === idx));
       btns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+      if (viewBtn && DATA.projects[idx]) {
+        viewBtn.setAttribute("href", `#/work/${DATA.projects[idx].id}`);
+      }
     }
 
     btns.forEach((btn) => {
