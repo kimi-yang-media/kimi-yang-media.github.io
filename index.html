@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-lens="bw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yang Tsz Kwan · 楊子筠 — Selected Works</title>
+  <meta name="description" content="Creative Media Portfolio of Yang Tsz Kwan (楊子筠) — Documentary Film, Aerial Cinematography, Observational Photography & 3D Form." />
+
+  <!-- Noto Sans TC for Traditional Chinese (paired with local Inter Variable font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Subtle Top Scroll Progress Hairline -->
+  <div class="top-progress" id="top-progress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Apple-Glass Cursor Pill (Desktop) -->
+  <div class="magnetic-cursor" id="magnetic-cursor" aria-hidden="true">
+    <span class="magnetic-cursor-text" id="magnetic-cursor-text"></span>
+  </div>
+
+  <!-- =========================================================
+       TOP FLOATING APPLE-GLASS EDGE CAPSULES
+       ========================================================= -->
+  <header class="floating-topbar" id="floating-topbar">
+    <a href="#/" class="glass-pill brand-pill" data-route="/" data-cursor="INDEX">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="brand-text" id="topbar-brand">Yang Tsz Kwan</span>
+      <span class="brand-sub tabular" id="topbar-year">25—26</span>
+    </a>
+
+    <div class="topbar-right-group">
+      <button
+        type="button"
+        class="glass-pill control-pill"
+        id="lens-switch-btn"
+        aria-label="Toggle Monochrome or Full Color Lens"
+      >
+        <span class="lens-orb" aria-hidden="true"></span>
+        <span id="lens-switch-label">B&amp;W</span>
+      </button>
+
+      <div class="glass-segmented" id="lang-segmented" role="group" aria-label="Language Switch">
+        <span class="seg-glider" id="lang-glider" aria-hidden="true"></span>
+        <button type="button" class="seg-btn is-active" data-lang-btn="en">EN</button>
+        <button type="button" class="seg-btn" data-lang-btn="tc">繁</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       BOTTOM FLOATING APPLE-GLASS DOCK (MULTI-PAGE NAVIGATION)
+       ========================================================= -->
+  <nav class="apple-dock-wrap" aria-label="Primary Portfolio Pages">
+    <div class="apple-dock" id="apple-dock">
+      <span class="dock-active-pill" id="dock-active-pill" aria-hidden="true"></span>
+      <div class="dock-items" id="dock-items">
+        <!-- Populated dynamically from PORTFOLIO_DATA -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       SILKY GSAP PAGE TRANSITION SHUTTER CURTAIN
+       ========================================================= -->
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-index tabular" id="curtain-index">01</span>
+      <span class="curtain-title" id="curtain-title">Echoes of Kwu Tung</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DYNAMIC MULTI-PAGE VIEWPORT STAGE
+       ========================================================= -->
+  <main class="route-stage" id="route-stage"></main>
+
+  <!-- =========================================================
+       APPLE CINEMA VIDEO SCREENING MODAL
+       ========================================================= -->
+  <div class="apple-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Film Player">
+    <div class="apple-modal-card video-card">
+      <div class="modal-header-bar">
+        <div class="modal-meta-stack">
+          <span class="modal-eyebrow tabular" id="vmodal-specs"></span>
+          <h3 class="modal-heading" id="vmodal-title"></h3>
+        </div>
+        <div class="modal-btn-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="glass-pill modal-pill-btn" id="vmodal-yt">
+            Watch on YouTube ↗
+          </a>
+          <button type="button" class="glass-pill modal-pill-btn" id="vmodal-close">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="vmodal-player-box" id="vmodal-player-box"></div>
+      <div class="modal-footer-note" id="vmodal-role"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN WORDLESS / ARCHIVAL IMAGE LIGHTBOX
+       ========================================================= -->
+  <div class="apple-modal" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image Viewer">
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <span class="tabular lightbox-count" id="lb-count">01 / 09</span>
+        <span class="lightbox-label" id="lb-label"></span>
+        <button type="button" class="glass-pill modal-pill-btn" id="lb-close">Close</button>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" class="glass-pill lb-arrow prev" id="lb-prev" aria-label="Previous image">←</button>
+        <div class="lightbox-img-wrap">
+          <img src="" alt="" id="lb-img" />
+        </div>
+        <button type="button" class="glass-pill lb-arrow next" id="lb-next" aria-label="Next image">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple-Glass Toast -->
+  <div class="apple-toast" id="apple-toast" role="status" aria-live="polite"></div>
+
+  <!-- Production Animation, Smooth Scroll & WebGL Engines -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/Flip.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/three.min.js" defer></script>
+
+  <!-- Portfolio Data & Multi-Page Interactive App -->
+  <script src="scripts/data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
